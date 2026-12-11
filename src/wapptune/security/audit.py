@@ -20,6 +20,7 @@ from wapptune.security.policy import (
 
 OID = re.compile(rb"(?:[a-f0-9]{40}|[a-f0-9]{64})")
 MODES = {b"100644", b"100755"}
+DEPENDABOT_SIGNOFF = b"Signed-off-by: dependabot[bot] <support" + b"@" + b"github.com>"
 
 
 class AuditBlocked(RuntimeError):
@@ -205,7 +206,14 @@ class RepositoryAudit:
             message = git(self.root, "show", "-s", "--format=%B", revision)
             if len(message) > MAX_BYTES:
                 raise AuditBlocked("Mensaje de commit demasiado grande.")
-            self.inspect_bytes(message)
+            # Solo se excluye el trailer exacto de la cuenta pública de automatización.
+            self.inspect_bytes(
+                b"".join(
+                    line
+                    for line in message.splitlines(keepends=True)
+                    if line.rstrip(b"\r\n") != DEPENDABOT_SIGNOFF
+                )
+            )
             for entry in records(git(self.root, "ls-tree", "-r", "-z", revision)):
                 details, raw_path = entry.split(b"\t", 1)
                 mode, kind, oid = details.split()

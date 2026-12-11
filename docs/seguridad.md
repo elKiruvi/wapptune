@@ -6,6 +6,8 @@ datos personales, chats, punteros de pesos y secretos mediante Gitleaks. `check`
 evalúa el working tree y el índice; `audit` añade las revisiones alcanzables.
 El hook pre-push valida cada punta real y todos sus ancestros; en fase 0 solo
 se admiten pushes de ramas. La auditoría rechaza clones superficiales.
+Al revisar mensajes de commits, solo la línea exacta de firma pública de
+Dependabot se exceptúa de los patrones. El resto del mensaje se audita.
 
 La auditoría no muestra rutas potencialmente privadas, coincidencias ni
 fingerprints. Para rutas prohibidas o ignoradas no abre el contenido. En código
