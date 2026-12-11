@@ -19,3 +19,8 @@ desde la pestaña **Security**.
    revoca copias ya descargadas.
 5. Repite las auditorías antes de reanudar la publicación y documenta la causa
    sin incluir material sensible.
+
+Si se pierde el control del entorno privado, revoca el consentimiento local
+cuando sea seguro volver a acceder. Revisa montajes, cuentas y copias antes de
+reanudar la ingestión. El procedimiento de [retirada de datos](docs/ingestion.md#revocar-y-retirar-datos)
+identifica los artefactos creados por la fase 1.

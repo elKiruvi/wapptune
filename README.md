@@ -7,9 +7,10 @@ de lenguaje con conversaciones de WhatsApp, con prioridad en privacidad y
 seguridad. Es independiente y no está afiliado, respaldado ni desarrollado
 por WhatsApp o Meta.
 
-La versión 0.1.0 es la base de desarrollo. Incluye una CLI de diagnóstico y
-auditoría y un banco de pruebas de modelos con datos totalmente sintéticos.
-Todavía no importa conversaciones ni simula a personas reales.
+La base incluye diagnóstico, auditoría y un benchmark de modelos con texto
+sintético. La fase 1 incorpora [ingestión privada](docs/ingestion.md) de
+exportaciones TXT con consentimiento y aislamiento de red. La importación
+prepara registros intermedios; la limpieza y la simulación son fases posteriores.
 
 ## Inicio rápido
 

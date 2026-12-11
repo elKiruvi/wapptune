@@ -26,6 +26,12 @@ cache/
 notebooks/
 /conf/local/
 /config/private/
+autorizacion.json
+participantes.json
+lote-*.json
+rechazo-*.json
+repetido-*.json
+.pendiente-*
 
 # Conversaciones, pesos, archivos binarios y credenciales
 *.txt
