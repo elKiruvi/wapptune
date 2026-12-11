@@ -1,0 +1,11 @@
+minimum_pre_commit_version: "4.4"
+repos:
+  - repo: local
+    hooks:
+      - id: wapptune-privacidad
+        name: Controles de privacidad de WappTune
+        entry: .venv/bin/python -I -m wapptune.cli security staged
+        language: unsupported
+        stages: [pre-commit]
+        always_run: true
+        pass_filenames: false

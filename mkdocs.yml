@@ -1,0 +1,15 @@
+site_name: WappTune
+site_description: Código abierto. Conversaciones privadas.
+strict: true
+theme:
+  name: mkdocs
+  locale: es
+  highlightjs: false
+nav:
+  - Inicio: index.md
+  - Instalación: instalacion.md
+  - Arquitectura: arquitectura.md
+  - Modelo y benchmark: modelo.md
+  - Seguridad: seguridad.md
+  - Modelo de amenazas: modelo_amenazas.md
+  - Plan de desarrollo: roadmap.md
