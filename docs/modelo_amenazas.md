@@ -19,9 +19,11 @@ sus entradas como no confiables.
 | Memorización y PII | Consentimiento y minimización; en fases futuras, seudonimización y mediciones de extracción sintética, sin garantía de anonimato. |
 | Dependencias comprometidas | Índices explícitos, hashes, actualización revisada y auditoría; la base de avisos no detecta paquetes maliciosos desconocidos. |
 | Modelo o código remoto malicioso | Fuente oficial, revisión fijada, SHA-256, safetensors, código remoto y kernels del Hub desactivados. |
-| Symlinks, archivos especiales y traversal | Rutas externas absolutas, sin retrocesos, validación de permisos y apertura sin seguir enlaces para el código auditado. |
+| Symlinks, enlaces duros y carreras de archivos | Apertura por descriptor sin seguir enlaces, comprobación del dueño y modo del archivo abierto, bloqueo por espacio privado y snapshot de lectura. La cuenta privada y su administrador siguen siendo de confianza. |
 | Logs, notebooks o temporales sensibles | Reportes locales, mensajes sin coincidencias y exclusión de archivos y metadatos; stderr del backend sintético no es material público. |
-| Egreso o telemetría involuntarios | Variables offline, bloqueo de red del sistema y HOME temporal para la prueba; red separada también para la futura app privada. |
+| Egreso o telemetría involuntarios | La ingestión usa biblioteca estándar, HOME temporal y un espacio de red Bubblewrap comprobado. El fallo de aislamiento cancela la operación. |
+| Consentimiento ausente o revocado | Declaración local de ambos participantes; la ingestión se bloquea sin vigencia. No acredita identidad ni elimina copias anteriores. |
+| Escritura interrumpida o reintento | El manifiesto del lote se instala al final; los artefactos huérfanos no cuentan como importados. |
 | Interfaz expuesta | En etapa futura, bind a localhost y controles contra solicitudes locales no autorizadas. |
 | Copias de seguridad inseguras | Cifrado del sistema y backups cifrados con retención revisada; los snapshots y SSD dificultan el borrado verificable. |
 | Historial o hooks manipulados | Auditoría de árbol completo, índice y ancestros salientes; revisión humana y CI. Un proceso con acceso al mismo usuario puede modificar herramientas o configuración. |

@@ -25,6 +25,7 @@ PUBLIC_FILES = frozenset(
     SECURITY.md
     docs/arquitectura.md
     docs/index.md
+    docs/ingestion.md
     docs/instalacion.md
     docs/modelo.md
     docs/modelo_amenazas.md
@@ -39,17 +40,27 @@ PUBLIC_FILES = frozenset(
     src/wapptune/__init__.py
     src/wapptune/cli.py
     src/wapptune/hardware.py
+    src/wapptune/ingestion/__init__.py
+    src/wapptune/ingestion/commands.py
+    src/wapptune/ingestion/formats.py
+    src/wapptune/ingestion/importer.py
+    src/wapptune/ingestion/parser.py
     src/wapptune/security/__init__.py
     src/wapptune/security/audit.py
+    src/wapptune/security/consent.py
     src/wapptune/security/paths.py
     src/wapptune/security/policy.py
+    src/wapptune/security/private.py
+    src/wapptune/security/sandbox.py
     src/wapptune/training/__init__.py
     src/wapptune/training/base_model.py
     src/wapptune/training/benchmark.py
     src/wapptune/training/model.toml
     tests/integration/test_cli.py
+    tests/integration/test_private_ingestion.py
     tests/security/test_audit.py
     tests/security/test_paths.py
+    tests/unit/test_ingestion.py
     tests/unit/test_model.py
     uv.lock
     """.split()

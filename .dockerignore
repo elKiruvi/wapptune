@@ -11,8 +11,17 @@
 !src/wapptune/security/
 !src/wapptune/security/__init__.py
 !src/wapptune/security/audit.py
+!src/wapptune/security/consent.py
 !src/wapptune/security/policy.py
 !src/wapptune/security/paths.py
+!src/wapptune/security/private.py
+!src/wapptune/security/sandbox.py
+!src/wapptune/ingestion/
+!src/wapptune/ingestion/__init__.py
+!src/wapptune/ingestion/commands.py
+!src/wapptune/ingestion/formats.py
+!src/wapptune/ingestion/importer.py
+!src/wapptune/ingestion/parser.py
 !src/wapptune/training/
 !src/wapptune/training/__init__.py
 !src/wapptune/training/base_model.py

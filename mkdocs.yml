@@ -9,6 +9,7 @@ nav:
   - Inicio: index.md
   - Instalación: instalacion.md
   - Arquitectura: arquitectura.md
+  - Ingestión privada: ingestion.md
   - Modelo y benchmark: modelo.md
   - Seguridad: seguridad.md
   - Modelo de amenazas: modelo_amenazas.md

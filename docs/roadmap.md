@@ -14,8 +14,7 @@
 | 9 | Optimización, portabilidad y distribución |
 | 10 | Memoria contextual autorizada y RAG opcional |
 
-El siguiente trabajo comienza con fixtures sintéticos para exportaciones
-multilínea, solapamientos, horas de 12/24 h y fechas ambiguas. Las ambigüedades
-deben producir un diagnóstico explícito; los nombres se resuelven localmente
-a P1 y P2. La ingestión real requiere primero init privado, consentimiento y
-aislamiento verificados.
+La [fase 1](ingestion.md) entrega el importador y permite validar localmente
+los formatos. Antes de usar datos reales, verifica la cuenta privada, el
+consentimiento y el aislamiento. La fase 2 podrá partir del JSONL confirmado
+para definir reglas de limpieza conservadora y reconciliación de solapamientos.

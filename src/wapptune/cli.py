@@ -19,6 +19,9 @@ Uso: wapptune COMANDO
   model inspect                   Muestra el modelo público y su revisión.
   model download                  Descarga el modelo público a la caché externa.
   model benchmark [lora|qlora]     Mide inferencia y prueba un adaptador sintético.
+  init-private                    Inicializa el espacio externo de la cuenta privada.
+  consent --help                  Consulta el registro y revocación del consentimiento.
+  data --help                     Consulta la inspección e importación privada.
   --version                       Muestra la versión.
   --help                          Muestra esta ayuda.
 """
@@ -40,6 +43,14 @@ def main() -> int:
                 print("Validación de privacidad aprobada.")
             case ["model", "inspect" | "download" | "benchmark" as operation, *options]:
                 return model_command(operation, options)
+            case ["init-private" | "consent" | "data", *_]:
+                from wapptune.ingestion.commands import private_command
+
+                return private_command(sys.argv[1:])
+            case ["_private", *command]:
+                from wapptune.ingestion.commands import private_command
+
+                return private_command(command, worker=True)
             case _:
                 print("Comando no reconocido. Consulta wapptune --help.", file=sys.stderr)
                 return 2
