@@ -18,9 +18,10 @@ def test_rejects_relative_traversal_and_repository_overlap() -> None:
 
 
 def test_rejects_unsafe_ancestors(tmp_path: Path) -> None:
-    # El directorio temporal general es escribible por terceros y se rechaza.
-    path = tmp_path / "externo"
+    ancestor = tmp_path / "compartido"
+    ancestor.mkdir()
+    ancestor.chmod(0o770)
+    path = ancestor / "externo"
     path.mkdir(mode=0o700)
-    if tmp_path.is_relative_to("/tmp"):  # noqa: S108  # Solo se comprueba un ancestro.
-        with pytest.raises(UnsafePath, match="permisos"):
-            external_directory(path)
+    with pytest.raises(UnsafePath, match="permisos"):
+        external_directory(path)

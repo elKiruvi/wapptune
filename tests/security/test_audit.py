@@ -113,3 +113,15 @@ def test_push_rejects_tags_and_malformed_updates() -> None:
         push_tips([b"linea incompleta"])
     with pytest.raises(AuditBlocked, match="política"):
         push_tips([b"refs/tags/v1 " + b"a" * 40 + b" refs/tags/v1 " + b"0" * 40])
+
+
+def test_only_public_dependabot_trailer_is_excluded_from_history(repo: Path) -> None:
+    subject = "chore: prueba de la firma automática"
+    address = "support" + "@" + "github.com"
+    signoff = f"Signed-off-by: dependabot[bot] <{address}>"
+    git_at(repo, "commit", "--allow-empty", "-m", subject, "-m", signoff)
+    run_audit("audit", repo)
+
+    git_at(repo, "commit", "--allow-empty", "-m", subject, "-m", f"Otro contenido: {address}")
+    with pytest.raises(AuditBlocked, match="identificador"):
+        run_audit("audit", repo)

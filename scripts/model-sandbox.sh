@@ -9,7 +9,8 @@ fi
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 python="$root/.venv/bin/python"
-runtime=$("$python" -I -c 'import os, sys; print(os.path.dirname(os.path.dirname(os.path.realpath(sys.executable))))')
+# Conserva la ruta usada por el enlace de la venv, incluido el alias de versión de UV.
+runtime=$("$python" -I -c 'import sys; from pathlib import Path; print(Path(sys._base_executable).parents[1])')
 cache="$HOME/.cache/wapptune"
 WAPPTUNE_MODEL_CACHE="$cache" "$python" -I -c \
     'from wapptune.training.base_model import cache_root; cache_root()'
